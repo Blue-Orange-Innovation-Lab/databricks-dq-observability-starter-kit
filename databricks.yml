@@ -1,0 +1,29 @@
+# Databricks Asset Bundle configuration for Data Quality & Observability Starter Kit
+# See https://docs.databricks.com/dev-tools/bundles/index.html
+
+bundle:
+  name: dq-observability-starter-kit
+
+variables:
+  catalog:
+    description: Unity Catalog catalog name
+    default: main
+  schema:
+    description: Target schema for quality tables and monitors
+    default: data_quality
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: ${var.databricks_host}
+
+  staging:
+    workspace:
+      host: ${var.databricks_host}
+
+  prod:
+    mode: production
+    workspace:
+      host: ${var.databricks_host}
